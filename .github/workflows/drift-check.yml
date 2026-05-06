@@ -1,0 +1,15 @@
+name: Weekly drift-check
+
+on:
+  schedule:
+    # Mondays 09:00 ET (13:00 UTC during EDT, 14:00 UTC during EST).
+    # GH Actions cron is UTC-only — adjust if needed for non-EDT seasons.
+    - cron: "0 13 * * 1"
+  workflow_dispatch: {}
+
+jobs:
+  drift:
+    uses: studio-b-ai/ops-pipeline/.github/workflows/drift-check.yml@v1
+    secrets:
+      SLACK_BOT_TOKEN: ${{ secrets.STUDIOB_SLACK_BOT_TOKEN }}
+      HUBSPOT_ACCESS_TOKEN: ${{ secrets.HUBSPOT_ACCESS_TOKEN }}
