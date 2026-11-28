@@ -7,6 +7,11 @@ on:
     - cron: "0 13 * * 1"
   workflow_dispatch: {}
 
+# The ops-pipeline@v1 callee declares no permissions, so it runs with this grant;
+# it only checks out this repo and the public ops-pipeline repo (the rest uses secrets).
+permissions:
+  contents: read
+
 jobs:
   drift:
     uses: studio-b-ai/ops-pipeline/.github/workflows/drift-check.yml@v1

@@ -19,6 +19,11 @@ concurrency:
   group: sync-mirrors-${{ github.ref }}
   cancel-in-progress: false
 
+# The ops-pipeline@v1 callee declares no permissions, so it runs with this grant;
+# it only checks out this repo and the public ops-pipeline repo (the rest uses secrets).
+permissions:
+  contents: read
+
 jobs:
   sync:
     uses: studio-b-ai/ops-pipeline/.github/workflows/sync.yml@v1
