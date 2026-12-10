@@ -32,5 +32,4 @@ jobs:
   sync:
     uses: studio-b-ai/ops-pipeline/.github/workflows/sync.yml@v1
     secrets:
-      SLACK_BOT_TOKEN: ${{ secrets.STUDIOB_SLACK_BOT_TOKEN }}
       HUBSPOT_ACCESS_TOKEN: ${{ secrets.HUBSPOT_ACCESS_TOKEN }}

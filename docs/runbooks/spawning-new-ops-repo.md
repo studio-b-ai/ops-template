@@ -65,18 +65,7 @@ Tip: copy from [`marketing-ops/infra/hubspot.yaml`](https://github.com/studio-b-
 
 ## 4. Create the canvas (if not already)
 
-```bash
-# Via Slack API with bot token
-TOKEN="<your studio_b_admin xoxb token with canvases:write>"
-curl -X POST -H "Authorization: Bearer $TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"title":"<Canvas title>","document_content":{"type":"markdown","markdown":"# Initial canvas\n\nAuto-syncing from repo on next push."}}' \
-  https://slack.com/api/canvases.create
-```
-
-Capture `canvas_id` (F-prefixed) → paste into `ops.yaml`.
-
-Or, simpler: in Slack channel, type `/canvas` slash command, get `F-…` ID from URL.
+In the Slack channel, type the `/canvas` slash command, get the `F-…` ID from the URL, and paste it into `ops.yaml` as `canvas_id`.
 
 ## 5. Add canvas-source file
 
@@ -92,7 +81,6 @@ At `https://github.com/studio-b-ai/<repo-name>/settings/secrets/actions`:
 
 | Secret | Value | Source |
 |--------|-------|--------|
-| `STUDIOB_SLACK_BOT_TOKEN` | `xoxb-…` | `studio_b_admin` Slack app, requires `canvases:write` scope |
 | `HUBSPOT_ACCESS_TOKEN` | `pat-na1-…` | HubSpot Private App with `crm.schemas.*.read` + `automation` scopes |
 
 These are the same values used by `marketing-ops` and any future ops repo. Store at org level if you want to share across repos (Settings → Secrets → Organization).
