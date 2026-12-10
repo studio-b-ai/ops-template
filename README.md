@@ -45,7 +45,6 @@ Sync logic lives in [`studio-b-ai/ops-pipeline@v1`](https://github.com/studio-b-
    - Copy the `F-…` canvas ID into `ops.yaml`
 
 5. **Set GitHub repo secrets** at `https://github.com/studio-b-ai/<repo>/settings/secrets/actions`:
-   - `STUDIOB_SLACK_BOT_TOKEN` — `xoxb-…` (must have `canvases:write`, `chat:write`, `channels:read`)
    - `HUBSPOT_ACCESS_TOKEN` — `pat-na1-…` (Private App with `crm.schemas.*.read`, `automation`)
 
 6. **Add your content:**
